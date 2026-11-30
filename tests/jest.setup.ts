@@ -1,3 +1,4 @@
+import { jest, afterEach, afterAll } from "@jest/globals";
 // Always mock firestore in every test
 jest.mock("../config/firebaseConfig", () => ({
     auth: {

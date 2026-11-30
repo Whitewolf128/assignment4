@@ -51,7 +51,8 @@ export const getAllLoans = async (): Promise<Loan[]> => {
  */
 
 export const createLoan = async (loanData: {
-    name: string;
+    applicant: string;
+    amount: number;
     status: string
 }): Promise<Loan> => {
     const dateNow = new Date();

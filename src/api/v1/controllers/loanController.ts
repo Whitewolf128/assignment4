@@ -1,0 +1,33 @@
+import { Request, Response, NextFunction } from "express";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
+import * as loanService from "../services/loanService";
+import { Loan } from "../models/loanModel";
+import { successResponse } from "../models/responseModel";
+
+/**
+ * Manages requests and reponses to retrieve all Items
+ * @param req - The express Request
+ * @param res  - The express Response
+ * @param next - The express middleware chaining function
+ */
+export const getAllLoansController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const loans: Loan[] = await loanService.getAllLoans();
+        res.status(HTTP_STATUS.OK).json(
+            successResponse(loans, "Loans successfully retireved")
+        );
+    } catch (error: unknown) {
+        next(error);
+    }
+};
+
+/**
+ * Manages requests, reponses, and validation to create an Loan
+ * @param req - The express Request
+ * @param res  - The express Response
+ * @param next - The express middleware chaining function
+ */
