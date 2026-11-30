@@ -111,3 +111,27 @@ export const deleteLoanController = async (
         next(error);
     }
 };
+
+// Export getLoanByIdController which retrieves an item by its ID and returns it in the response.
+export const getLoanByIdController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { id } = req.params;
+        const loans = await loanService.getLoanById(id);
+        if (!loans) {
+            res.status(HTTP_STATUS.NOT_FOUND).json({
+                message: "Item not found"
+            });
+            return;
+        }
+        res.status(HTTP_STATUS.OK).json({
+            message: "Item retrieved",
+            data: loans
+        });
+    } catch (error: unknown) {
+        next(error);
+    }
+};
