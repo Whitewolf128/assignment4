@@ -88,3 +88,26 @@ export const updateLoanController = async (
         next(error);
     }
 };
+
+/**
+ * Manages requests and reponses to delete an Loan
+ * @param req - The express Request
+ * @param res  - The express Response
+ * @param next - The express middleware chaining function
+ */
+export const deleteLoanController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const id: string = req.params.id;
+
+        await loanService.deleteLoan(id);
+        res.status(HTTP_STATUS.OK).json(
+            successResponse("Loan successfully deleted")
+        );
+    } catch (error: unknown) {
+        next(error);
+    }
+};
