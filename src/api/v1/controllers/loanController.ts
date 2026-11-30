@@ -31,3 +31,27 @@ export const getAllLoansController = async (
  * @param res  - The express Response
  * @param next - The express middleware chaining function
  */
+
+export const createLoanController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        // Extract only the fields we want (destructuring)
+        // const name: string = req.body.name;
+        // const description: string = req.body.description;
+        const { applicant, amount, status } = req.body;
+
+        const newLoan: Loan = await loanService.createLoan({
+            applicant,
+            amount,
+            status,
+        });
+        res.status(HTTP_STATUS.CREATED).json(
+            successResponse(newLoan, "Loan created successfully")
+        );
+    } catch (error: unknown) {
+        next(error);
+    }
+};
