@@ -55,3 +55,36 @@ export const createLoanController = async (
         next(error);
     }
 };
+
+/**
+ * Manages requests and reponses to update an Loans
+ * @param req - The express Request
+ * @param res  - The express Response
+ * @param next - The express middleware chaining function
+ */
+export const updateLoanController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        // const id: string = req.params.id;
+        const { id } = req.params;
+
+        // Extract update fields
+        const { applicant, amount, status } = req.body;
+
+        // create the update Loan object with the fields to be updated
+        const updatedLoan: Loan = await loanService.updateLoan(id, {
+            applicant,
+            amount,
+            status,
+        });
+
+        res.status(HTTP_STATUS.OK).json(
+            successResponse(updatedLoan, "Loan updated successfully")
+        );
+    } catch (error: unknown) {
+        next(error);
+    }
+};
