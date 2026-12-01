@@ -123,12 +123,12 @@ export const getLoanByIdController = async (
         const loans = await loanService.getLoanById(id);
         if (!loans) {
             res.status(HTTP_STATUS.NOT_FOUND).json({
-                message: "Item not found"
+                message: "Loan not found"
             });
             return;
         }
         res.status(HTTP_STATUS.OK).json({
-            message: "Item retrieved",
+            message: "Loan retrieved",
             data: loans
         });
     } catch (error: unknown) {
