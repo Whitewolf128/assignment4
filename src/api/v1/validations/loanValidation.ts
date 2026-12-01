@@ -5,7 +5,7 @@ import { application } from "express";
 /**
  * Status schema organised by request type
  */
-export const projectSchema: Record<string, RequestSchema> = {
+export const loanSchemas: Record<string, RequestSchema> = {
     // POST /api/v1/projects - Create new Project
     create: {
         body: Joi.object({
