@@ -1,7 +1,7 @@
 // import the express application and type definition
 import express, { Express } from "express";
 import morgan from "morgan";
-
+import router from "./api/v1/routes/loanRoutes";
 
 // initialize the express application
 const app: Express = express();
@@ -43,6 +43,8 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 // Route Imports START
+// API Routes
+app.use("/api/v1/items", router);
 // Route Imports END
 
 export default app;
