@@ -44,7 +44,7 @@ app.get("/api/v1/health", (req, res) => {
 
 // Route Imports START
 // API Routes
-app.use("/api/v1/items", router);
+app.use("/api/v1/loans", router);
 // Route Imports END
 
 export default app;
