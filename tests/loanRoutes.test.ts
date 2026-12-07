@@ -34,7 +34,9 @@ describe("Loan Routes", () => {
         it("should return all loans", async () => {
             jest.mocked(loanService.getAllLoans).mockResolvedValue([mockLoan]);
 
-            const response = await request(app).get("/api/v1/loans/");
+            const response = await request(app)
+                .get("/api/v1/loans/")
+                .set("Authorization", "Bearer test-token");
 
             expect(response.status).toBe(200);
             expect(response.body).toEqual({
@@ -52,6 +54,7 @@ describe("Loan Routes", () => {
 
             const response = await request(app)
                 .post("/api/v1/loans/")
+                .set("Authorization", "Bearer test-token")
                 .send(validLoanData);
 
             expect(response.status).toBe(201);
@@ -66,6 +69,7 @@ describe("Loan Routes", () => {
         it("should reject invalid loan data", async () => {
             const response = await request(app)
                 .post("/api/v1/loans/")
+                .set("Authorization", "Bearer test-token")
                 .send({
                     applicant: "A",
                     amount: -1,
@@ -84,6 +88,7 @@ describe("Loan Routes", () => {
 
             const response = await request(app)
                 .put("/api/v1/loans/testId")
+                .set("Authorization", "Bearer test-token")
                 .send(validLoanData);
 
             expect(response.status).toBe(200);
@@ -101,6 +106,7 @@ describe("Loan Routes", () => {
         it("should reject invalid update data", async () => {
             const response = await request(app)
                 .put("/api/v1/loans/testId")
+                .set("Authorization", "Bearer test-token")
                 .send({ amount: -1 });
 
             expect(response.status).toBe(400);
@@ -113,9 +119,9 @@ describe("Loan Routes", () => {
         it("should delete a loan", async () => {
             jest.mocked(loanService.deleteLoan).mockResolvedValue();
 
-            const response = await request(app).delete(
-                "/api/v1/loans/testId"
-            );
+            const response = await request(app)
+                .delete("/api/v1/loans/testId")
+                .set("Authorization", "Bearer test-token");
 
             expect(response.status).toBe(200);
             expect(response.body).toEqual({
@@ -130,9 +136,9 @@ describe("Loan Routes", () => {
         it("should return the requested loan", async () => {
             jest.mocked(loanService.getLoanById).mockResolvedValue(mockLoan);
 
-            const response = await request(app).get(
-                "/api/v1/loans/testId"
-            );
+            const response = await request(app)
+                .get("/api/v1/loans/testId")
+                .set("Authorization", "Bearer test-token");
 
             expect(response.status).toBe(200);
             expect(response.body).toEqual({

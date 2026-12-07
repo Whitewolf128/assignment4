@@ -2,6 +2,9 @@
 import express, { Express } from "express";
 import morgan from "morgan";
 import router from "./api/v1/routes/loanRoutes";
+import userRoutes from "./api/v1/routes/userRoutes";
+import adminRoutes from "./api/v1/routes/adminRoutes";
+import errorHandler from "./api/v1/middleware/errorHandler";
 
 // initialize the express application
 const app: Express = express();
@@ -44,7 +47,16 @@ app.get("/api/v1/health", (req, res) => {
 
 // Route Imports START
 // API Routes
+// Mount the user routes
+app.use("/api/v1/users", userRoutes);
+
+// Mount the admin routes
+app.use("/api/v1/admin", adminRoutes);
+
 app.use("/api/v1/loans", router);
 // Route Imports END
+
+// Centralized error handling must be registered after all routes
+app.use(errorHandler);
 
 export default app;

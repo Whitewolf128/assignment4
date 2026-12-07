@@ -3,11 +3,16 @@
  * @template T - The type of the data property
  */
 interface ApiResponse<T> {
-    status: string;
+    status?: string;
+    success?: boolean;
     data?: T;
     message?: string;
-    error?: string;
+    error?: string | {
+        message: string;
+        code?: string;
+    };
     code?: string;
+    timestamp?: string;
 }
 
 /**
@@ -35,7 +40,10 @@ export const errorResponse = (
     message: string,
     code?: string
 ): ApiResponse<null> => ({
-    status: "error",
-    error: message,
-    code,
+    success: false,
+    error: {
+        message,
+        code,
+    },
+    timestamp: new Date().toISOString(),
 });

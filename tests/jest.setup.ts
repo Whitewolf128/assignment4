@@ -2,7 +2,10 @@ import { jest, afterEach, afterAll } from "@jest/globals";
 // Always mock firestore in every test
 jest.mock("../config/firebaseConfig", () => ({
     auth: {
-        verifyIdToken: jest.fn(),
+        verifyIdToken: jest.fn(async () => ({
+            uid: "testId",
+            role: "admin",
+        })),
         getUser: jest.fn(),
     },
     db: {
